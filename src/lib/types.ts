@@ -32,18 +32,17 @@ export interface VatDetail {
 export interface Receipt {
   id: string;
   user_id: string;
-  organization_id: string | null;
-  store_name: string | null;
+  user_name: string | null;
+  store_name: string;
   invoice_date: string | null;
   total_amount: number | null;
   vat_amount: number | null;
   vat_percentage: number | null;
   currency: string;
   category: string;
-  vat_details: VatDetail[] | null;
+  vat_details: VatDetail[];
   image_url: string | null;
   created_at: string;
-  user_profiles?: { full_name: string } | null;
 }
 
 export interface ReceiptInsert {
