@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, User, Mail, Lock, Eye, EyeOff, Users, Building2, UserCircle } from "lucide-react";
 import { signUp } from "@/lib/services/auth-service";
+import { RateLimits } from "@/lib/utils/rate-limiter";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { PasswordStrengthBar } from "@/components/ui/password-strength-bar";
 import { useLocale } from "@/lib/i18n/use-locale";
@@ -36,6 +37,13 @@ export default function SignupPage() {
     }
     if (password.length < 6) {
       setError(t("validationPasswordMinLength"));
+      return;
+    }
+
+    const limit = RateLimits.signup();
+    if (!limit.allowed) {
+      const secs = Math.ceil(limit.retryAfterMs / 1000);
+      setError(`Too many attempts. Try again in ${secs}s.`);
       return;
     }
 

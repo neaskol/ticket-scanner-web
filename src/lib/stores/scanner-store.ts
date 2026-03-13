@@ -8,6 +8,7 @@ import {
   uploadImage,
   saveReceipt,
 } from "@/lib/services/scanner-service";
+import { RateLimits } from "@/lib/utils/rate-limiter";
 
 export type ScannerPhase = "idle" | "preview" | "analyzing" | "results" | "saving";
 
@@ -74,6 +75,13 @@ export const useScannerStore = create<ScannerState>((set, get) => ({
   analyze: async () => {
     const { file } = get();
     if (!file) return;
+
+    const limit = RateLimits.scanner();
+    if (!limit.allowed) {
+      const secs = Math.ceil(limit.retryAfterMs / 1000);
+      set({ error: `Please wait ${secs}s before scanning again.` });
+      return;
+    }
 
     set({ phase: "analyzing", analysisStep: 0, error: null, elapsedSeconds: 0 });
 

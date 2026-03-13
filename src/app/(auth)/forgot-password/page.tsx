@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Mail, KeyRound } from "lucide-react";
 import { resetPassword } from "@/lib/services/auth-service";
+import { RateLimits } from "@/lib/utils/rate-limiter";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useLocale } from "@/lib/i18n/use-locale";
 
@@ -17,6 +18,14 @@ export default function ForgotPasswordPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+
+    const limit = RateLimits.passwordReset();
+    if (!limit.allowed) {
+      const secs = Math.ceil(limit.retryAfterMs / 1000);
+      setError(`Too many attempts. Try again in ${secs}s.`);
+      return;
+    }
+
     setLoading(true);
 
     const { error: authError } = await resetPassword(email);

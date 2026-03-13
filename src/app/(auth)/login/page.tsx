@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Lock, Mail, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { signIn } from "@/lib/services/auth-service";
 import { useAuthStore } from "@/lib/stores/auth-store";
+import { RateLimits, resetRateLimit } from "@/lib/utils/rate-limiter";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useLocale } from "@/lib/i18n/use-locale";
 
@@ -21,6 +22,14 @@ export default function LoginPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+
+    const limit = RateLimits.login();
+    if (!limit.allowed) {
+      const secs = Math.ceil(limit.retryAfterMs / 1000);
+      setError(`Too many attempts. Try again in ${secs}s.`);
+      return;
+    }
+
     setLoading(true);
 
     const { error: authError } = await signIn(email, password);
@@ -30,6 +39,7 @@ export default function LoginPage() {
       return;
     }
 
+    resetRateLimit("login");
     router.push("/scanner");
   }
 
