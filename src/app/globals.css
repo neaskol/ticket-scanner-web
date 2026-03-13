@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Primary - Warm Amber/Bronze */
+  --color-primary: #C27B42;
+  --color-primary-dark: #A0582D;
+
+  /* Background */
+  --color-bg-light: #F8F4EF;
+  --color-bg-light-mid: #EDE5DA;
+  --color-bg-light-end: #E4D9CC;
+  --color-bg-dark: #0D0F14;
+  --color-bg-dark-mid: #151820;
+  --color-bg-dark-end: #1A1D25;
+
+  /* Text */
+  --color-text-primary-light: #1A1714;
+  --color-text-secondary-light: #4A453F;
+  --color-text-light-light: #645C54;
+  --color-text-primary-dark: #E8E4DF;
+  --color-text-secondary-dark: #A9A29A;
+  --color-text-light-dark: #8A827A;
+
+  /* Card */
+  --color-card-light: rgba(255, 255, 255, 0.72);
+  --color-card-dark: rgba(28, 31, 39, 0.82);
+
+  /* Semantic */
+  --color-success: #3D8B5F;
+  --color-success-dark: #4CAF6A;
+  --color-error: #C44536;
+  --color-error-dark: #E05A4B;
+  --color-warning: #D4A15E;
+  --color-info: #3A7CA5;
+  --color-info-dark: #5A9CC5;
+  --color-export-green: #228B22;
+
+  /* Stone */
+  --color-stone-muted: #78716c;
+  --color-stone-border: #e7e5e4;
+
+  /* Category */
+  --color-category-alimentation: #4CAF50;
+  --color-category-transport: #2196F3;
+  --color-category-loisirs: #9C27B0;
+  --color-category-sante: #E91E63;
+  --color-category-logement: #FF9800;
+  --color-category-shopping: #00BCD4;
+  --color-category-restaurant: #FF5722;
+  --color-category-services: #607D8B;
+  --color-category-autre: #9E9E9E;
+
+  /* Typography */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    font-family: var(--font-body);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .bg-gradient-light {
+    background: linear-gradient(135deg, #F8F4EF 0%, #EDE5DA 50%, #E4D9CC 100%);
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(135deg, #0D0F14 0%, #151820 50%, #1A1D25 100%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-[#1C1F27]/80
+           backdrop-blur-xl
+           border border-black/[0.08] dark:border-white/[0.07]
+           rounded-2xl
+           shadow-[0_8px_32px_rgba(26,23,20,0.06)]
+           dark:shadow-[0_8px_32px_rgba(0,0,0,0.25)];
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-primary-dark
+           text-white font-bold text-[15px]
+           h-[50px] rounded-[14px]
+           shadow-[0_6px_16px_rgba(194,123,66,0.25)]
+           hover:shadow-[0_8px_20px_rgba(194,123,66,0.35)]
+           transition-shadow duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white/90 dark:bg-white/[0.06]
+           border border-stone-border dark:border-white/10
+           text-text-primary-light dark:text-text-primary-dark
+           font-semibold text-[15px]
+           h-[50px] rounded-[14px]
+           hover:bg-white dark:hover:bg-white/10
+           transition-colors duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-white/90 dark:bg-white/[0.06]
+           border border-stone-border/80 dark:border-white/10
+           rounded-[14px] px-4 py-3.5
+           text-sm text-text-primary-light dark:text-text-primary-dark
+           placeholder:text-text-primary-light/50 dark:placeholder:text-text-primary-dark/50
+           focus:outline-none focus:ring-1 focus:ring-primary/40
+           transition-colors duration-200;
+  }
+
+  .label-uppercase {
+    @apply text-[10px] font-bold tracking-[1.5px] uppercase
+           text-text-primary-light/50 dark:text-text-primary-dark/50;
+  }
+
+  .title-page {
+    @apply font-heading text-sm font-extrabold tracking-[3px] uppercase
+           text-text-primary-light dark:text-text-primary-dark;
+  }
 }
