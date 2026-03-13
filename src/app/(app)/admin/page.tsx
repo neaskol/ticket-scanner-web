@@ -95,7 +95,7 @@ export default function AdminPage() {
           </div>
           <div>
             <p className="text-[10px] font-bold tracking-[1px] uppercase text-text-light-light dark:text-text-light-dark">
-              Admins
+              {t("adminsLabel")}
             </p>
             <p className="text-lg font-bold">{totalAdmins}</p>
           </div>

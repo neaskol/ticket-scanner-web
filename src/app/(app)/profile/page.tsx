@@ -103,13 +103,29 @@ export default function ProfilePage() {
     router.push("/login");
   }, [router]);
 
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isManager && profile?.organization_id) {
+      const supabase = (async () => {
+        const { createClient } = await import("@/lib/supabase/client");
+        const client = createClient();
+        const { data } = await client
+          .from("organizations")
+          .select("invite_code")
+          .eq("id", profile.organization_id!)
+          .maybeSingle();
+        if (data?.invite_code) setInviteCode(data.invite_code);
+      })();
+    }
+  }, [isManager, profile?.organization_id]);
+
   const handleCopyInvite = useCallback(async () => {
-    // Invite code would come from organization data
-    const code = "TODO"; // Placeholder
-    await navigator.clipboard.writeText(code);
+    if (!inviteCode) return;
+    await navigator.clipboard.writeText(inviteCode);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  }, []);
+  }, [inviteCode]);
 
   return (
     <div className="max-w-lg mx-auto space-y-5">

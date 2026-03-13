@@ -90,7 +90,7 @@ export default function SignupPage() {
         <h1 className="title-page text-center">{t("signupTitle")}</h1>
         <div className="flex items-center justify-center gap-1 mt-1">
           <User className="w-[11px] h-[11px] text-primary" />
-          <span className="text-[9px] font-bold tracking-[2px] text-primary-dark">NEW ACCOUNT</span>
+          <span className="text-[9px] font-bold tracking-[2px] text-primary-dark">{t("newAccount")}</span>
         </div>
       </div>
 

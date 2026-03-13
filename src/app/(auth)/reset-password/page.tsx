@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
         <h1 className="title-page text-center">{t("resetPasswordTitle")}</h1>
         <div className="flex items-center justify-center gap-1 mt-1">
           <KeyRound className="w-[11px] h-[11px] text-primary" />
-          <span className="text-[9px] font-bold tracking-[2px] text-primary-dark">NEW PASSWORD</span>
+          <span className="text-[9px] font-bold tracking-[2px] text-primary-dark">{t("newPasswordBadge")}</span>
         </div>
       </div>
 

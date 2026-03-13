@@ -14,8 +14,10 @@ import { FilterBar } from "@/components/dashboard/filter-bar";
 import { ReceiptCard } from "@/components/dashboard/receipt-card";
 import { PaginationBar } from "@/components/dashboard/pagination-bar";
 import { ImageViewerModal } from "@/components/dashboard/image-viewer-modal";
+import { ReceiptEditModal } from "@/components/dashboard/receipt-edit-modal";
 import { deleteReceipt } from "@/lib/services/dashboard-service";
 import { exportToExcel } from "@/lib/services/export-service";
+import type { Receipt } from "@/lib/types";
 import type { Locale } from "@/lib/i18n";
 
 export default function DashboardPage() {
@@ -28,6 +30,7 @@ export default function DashboardPage() {
   const fetchData = useDashboardStore((s) => s.fetchData);
 
   const [viewingImage, setViewingImage] = useState<string | null>(null);
+  const [editingReceipt, setEditingReceipt] = useState<Receipt | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
   const [exporting, setExporting] = useState(false);
 
@@ -50,6 +53,12 @@ export default function DashboardPage() {
     },
     [user?.id, fetchData, t]
   );
+
+  const handleEditSaved = useCallback(() => {
+    setEditingReceipt(null);
+    if (user?.id) fetchData(user.id);
+    setToast({ message: t("editSuccess"), type: "success" });
+  }, [user?.id, fetchData, t]);
 
   const handleExport = useCallback(async () => {
     if (exporting) return;
@@ -106,7 +115,7 @@ export default function DashboardPage() {
             <ReceiptCard
               key={receipt.id}
               receipt={receipt}
-              onEdit={() => {/* TODO: edit modal */}}
+              onEdit={() => setEditingReceipt(receipt)}
               onDelete={() => handleDelete(receipt.id)}
               onViewImage={() => receipt.image_url && setViewingImage(receipt.image_url)}
             />
@@ -135,6 +144,15 @@ export default function DashboardPage() {
         )}
         <span>Excel</span>
       </button>
+
+      {/* Edit modal */}
+      {editingReceipt && (
+        <ReceiptEditModal
+          receipt={editingReceipt}
+          onClose={() => setEditingReceipt(null)}
+          onSaved={handleEditSaved}
+        />
+      )}
 
       {/* Image viewer modal */}
       {viewingImage && (

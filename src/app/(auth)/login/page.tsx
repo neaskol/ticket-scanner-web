@@ -44,7 +44,7 @@ export default function LoginPage() {
         <div className="flex items-center justify-center gap-1 mt-1">
           <Lock className="w-[11px] h-[11px] text-primary" />
           <span className="text-[9px] font-bold tracking-[2px] text-primary-dark">
-            SECURE SESSION
+            {t("secureSession")}
           </span>
         </div>
       </div>
@@ -133,13 +133,11 @@ export default function LoginPage() {
         <div className="flex items-center justify-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-success/70" />
           <span className="text-[9px] font-bold tracking-[2px] text-stone-muted/80 dark:text-text-light-dark/80">
-            BANK-LEVEL SECURITY
+            {t("bankLevelSecurity")}
           </span>
         </div>
         <p className="text-[9px] text-stone-muted/60 dark:text-text-light-dark/50 mt-1.5 leading-relaxed">
-          European SME Expense Management.
-          <br />
-          Protected by industry standard encryption.
+          Ticket Scanner &mdash; Expense Management
         </p>
       </div>
     </div>

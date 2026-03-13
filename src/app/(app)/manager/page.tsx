@@ -188,7 +188,7 @@ export default function ManagerPage() {
                 <button
                   onClick={() => handleRoleToggle(emp.id, emp.role)}
                   className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-primary/10"
-                  title={emp.role === "manager" ? "Demote to user" : "Promote to manager"}
+                  title={emp.role === "manager" ? t("demoteToUser") : t("promoteToManager")}
                 >
                   <Users className="w-3.5 h-3.5 text-primary" />
                 </button>
