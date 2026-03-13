@@ -46,5 +46,40 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Redirect root to scanner
+  if (user && pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/scanner";
+    return NextResponse.redirect(url);
+  }
+
+  // Role-based route guards
+  if (user && (pathname.startsWith("/admin") || pathname.startsWith("/manager"))) {
+    const { data: profile } = await supabase
+      .from("user_profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const role = profile?.role ?? "user";
+
+    // /admin requires super_admin
+    if (pathname.startsWith("/admin") && role !== "super_admin") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/scanner";
+      return NextResponse.redirect(url);
+    }
+
+    // /manager requires manager, admin, or super_admin
+    if (
+      pathname.startsWith("/manager") &&
+      !["manager", "admin", "super_admin"].includes(role)
+    ) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/scanner";
+      return NextResponse.redirect(url);
+    }
+  }
+
   return supabaseResponse;
 }
